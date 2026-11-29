@@ -15,9 +15,11 @@ action :install do
   package 'openssh-server'
 
   # Not remote_file: it takes one source and the key file needs every CA.
-  # Chef::HTTP retries a failed GET itself (http_retry_count).
+  # Chef::HTTP retries a failed GET itself (http_retry_count) but has no file://, which
+  # Kitchen's fake Bao uses.
+  fetch = ->(u) { u.start_with?('file://') ? ::File.read(URI(u).path) : Chef::HTTP::Simple.new(u).get(u) }
   file new_resource.key_path do
-    content(lazy { new_resource.sources.map { |u| "#{Chef::HTTP::Simple.new(u).get(u).strip}\n" }.join })
+    content(lazy { new_resource.sources.map { |u| "#{fetch.call(u).strip}\n" }.join })
     mode '0644'
     verify { |path| ::File.readlines(path).all? { |l| l.match?(/\A(ssh-(rsa|ed25519)|ecdsa-sha2-)/) } }
     notifies :reload, 'service[ssh]'

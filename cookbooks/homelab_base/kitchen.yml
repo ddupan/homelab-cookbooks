@@ -38,3 +38,5 @@ suites:
         # The fixture cookbook (base_test) serves Bao's two public documents from files: Kitchen
         # must not depend on the live Bao (and GitHub-hosted runners cannot reach it).
         bao: file:///var/tmp/fake-bao
+        # Two issuers, as during an SSH CA rotation; independent of the cookbook default.
+        ssh_ca_issuers: [kitchen-a, kitchen-b]
