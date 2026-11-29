@@ -6,6 +6,10 @@ describe 'homelab_base::default' do
             :homelab_base_drift_check, :homelab_base_spire_agent,
             :homelab_base_spire_node_cert, :homelab_base_verified_release
 
+  before do
+    allow_any_instance_of(Chef::HTTP::Simple).to receive(:get) { |_, url| "ssh-ed25519 AAAA #{url}\n" }
+  end
+
   context 'with extra node_exporter flags from the policy' do
     default_attributes['homelab_base']['node_exporter']['extra_args'] = ['--collector.systemd']
 
@@ -42,6 +46,17 @@ describe 'homelab_base::default' do
     ca = chef_run.remote_file('/usr/local/share/ca-certificates/ddupan-internal-ca.crt')
     expect(ca).to notify('execute[update-ca-certificates]').to(:run).immediately
     expect(chef_run.execute('update-ca-certificates')).to do_nothing
+  end
+
+  context 'during an SSH CA rotation' do
+    default_attributes['homelab_base']['ssh_ca_issuers'] = %w(old new)
+
+    it 'trusts every listed issuer, one key per line' do
+      is_expected.to render_file('/etc/ssh/openbao_user_ca.pub').with_content(
+        "ssh-ed25519 AAAA https://bao.lab.ddupan.top:8200/v1/ssh-client-signer/issuer/old/public_key\n" \
+        "ssh-ed25519 AAAA https://bao.lab.ddupan.top:8200/v1/ssh-client-signer/issuer/new/public_key\n"
+      )
+    end
   end
 
   it 'trusts the OpenBao SSH CA through a drop-in' do
@@ -123,8 +138,8 @@ describe 'homelab_base::default' do
       is_expected.to render_file('/usr/local/sbin/spire-node-cert')
         .with_content('https://bao.example:8200/v1/pki-spire-nodes/roles/node/acme/directory')
         .with_content("--domains 'etcd-pve1.site.example'")
-      expect(chef_run.remote_file('/etc/ssh/openbao_user_ca.pub').source)
-        .to eq(['https://bao.example:8200/v1/ssh-client-signer/public_key'])
+      is_expected.to render_file('/etc/ssh/openbao_user_ca.pub')
+        .with_content('https://bao.example:8200/v1/ssh-client-signer/issuer/ed25519-2026/public_key')
     end
   end
 

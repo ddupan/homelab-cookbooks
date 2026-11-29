@@ -39,7 +39,8 @@ homelab_base_ca_trust 'ddupan-internal-ca' do
   source "#{bao}/v1/pki/ca/pem"
 end
 
-homelab_base_ssh_ca_trust "#{bao}/v1/ssh-client-signer/public_key" do
+homelab_base_ssh_ca_trust 'openbao' do
+  sources(base['ssh_ca_issuers'].map { |ref| "#{bao}/v1/ssh-client-signer/issuer/#{ref}/public_key" })
   listen base['listen_address'] if base['listen_address']
 end
 
