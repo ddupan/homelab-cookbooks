@@ -1,5 +1,18 @@
 # homelab_loadbalancer 变更记录
 
+## [0.6.1](https://github.com/ddupan/homelab-cookbooks/compare/homelab_loadbalancer-v0.6.0...homelab_loadbalancer-v0.6.1) (2026-11-30)
+
+
+### 修复
+
+* **homelab_loadbalancer:** haproxy 暂降 3.4.8 ([1b4a476](https://github.com/ddupan/homelab-cookbooks/commit/1b4a47699ba3f361cd1fd7b9f839ec343a56e46e))
+
+
+### 依赖与维护
+
+* **deps:** update cookbook third-party ([47a58b9](https://github.com/ddupan/homelab-cookbooks/commit/47a58b953e837c8db143c18c5691173f4a9d74d9))
+* **deps:** update cookbook third-party ([5cb3582](https://github.com/ddupan/homelab-cookbooks/commit/5cb3582d2d8dcf8cf1c568d862c721ac92f89632))
+
 ## [0.6.0](https://github.com/ddupan/homelab-cookbooks/compare/homelab_loadbalancer-v0.5.1...homelab_loadbalancer-v0.6.0) (2026-11-24)
 
 
