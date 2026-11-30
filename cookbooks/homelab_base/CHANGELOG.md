@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0](https://github.com/ddupan/homelab-cookbooks/compare/homelab_base-v0.5.0...homelab_base-v0.6.0) (2026-11-30)
+
+
+### 新功能
+
+* **homelab_base:** 按 kernel.machine 选择 lego 与 spire-agent 的发布架构 ([7d4449a](https://github.com/ddupan/homelab-cookbooks/commit/7d4449aa2d2e546d1abe538c2cc4f85c4a239322))
+* **homelab_base:** 按 kernel.machine 选择 lego 与 spire-agent 的发布架构 ([e99e42a](https://github.com/ddupan/homelab-cookbooks/commit/e99e42a9697edb024d5aeff5a275b69fd00c550f))
+
 ## [0.5.0](https://github.com/ddupan/homelab-cookbooks/compare/homelab_base-v0.4.6...homelab_base-v0.5.0) (2026-11-30)
 
 
