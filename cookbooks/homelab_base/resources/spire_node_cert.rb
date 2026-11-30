@@ -6,7 +6,7 @@
 unified_mode true
 
 # renovate: datasource=github-releases depName=go-acme/lego
-property :lego_version, String, default: '5.8.1'
+property :lego_version, String, default: '5.8.2'
 property :server, String, required: true
 # The node's lab DNS name. Enrollment checks that it resolves to the node before
 # minting an EAB.
