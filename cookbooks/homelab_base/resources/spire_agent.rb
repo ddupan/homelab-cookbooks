@@ -4,7 +4,7 @@
 unified_mode true
 
 # renovate: datasource=github-releases depName=spiffe/spire
-property :version, String, default: '1.15.3'
+property :version, String, default: '1.16.0'
 property :server_address, String, required: true
 property :trust_domain, String, required: true
 # Public bundle, dropped by enrollment; only bootstraps, the agent keeps it current.
