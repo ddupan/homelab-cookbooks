@@ -39,14 +39,17 @@ homelab_base_ca_trust 'ddupan-internal-ca' do
   source "#{bao}/v1/pki/ca/pem"
 end
 
+ssh_listen = base['ssh']['listen_address'] || base['listen_address']
+exporter_listen = base['node_exporter']['listen_address'] || base['listen_address']
+
 homelab_base_ssh_ca_trust 'openbao' do
   sources(base['ssh_ca_issuers'].map { |ref| "#{bao}/v1/ssh-client-signer/issuer/#{ref}/public_key" })
-  listen base['listen_address'] if base['listen_address']
+  listen ssh_listen if ssh_listen
 end
 
 homelab_base_node_exporter 'default' do
   textfile_dir textfile_dir
-  listen "#{base['listen_address']}:9100" if base['listen_address']
+  listen "#{exporter_listen}:9100" if exporter_listen
   extra_args base['node_exporter']['extra_args'].to_a
 end
 

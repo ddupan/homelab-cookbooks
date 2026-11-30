@@ -10,6 +10,11 @@ default['homelab_base']['domain'] = 'lab.ddupan.top'
 # hosts that carry addresses for others (LB VIPs): a wildcard listener answers on
 # those too, and its port can never be used by a VIP.
 default['homelab_base']['listen_address'] = nil
+# Per-service overrides of listen_address, which stays the fallback for both. A host may
+# need node_exporter pinned but sshd left alone: pinning sshd rebinds ssh.socket, which
+# bao, at the root of the SSH trust chain, must not risk.
+default['homelab_base']['ssh']['listen_address'] = nil
+default['homelab_base']['node_exporter']['listen_address'] = nil
 # Extra node_exporter flags from the node policy, e.g. the systemd collector limited to the
 # units a node runs (Ayatori control plane alerts on node_systemd_unit_state).
 default['homelab_base']['node_exporter']['extra_args'] = []

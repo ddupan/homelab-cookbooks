@@ -6,7 +6,8 @@ unified_mode true
 # CA rotation: sshd reads every line of key_path.
 property :sources, Array, required: true
 property :key_path, String, default: '/etc/ssh/openbao_user_ca.pub'
-# Listen only on this address instead of all of them (homelab_base.listen_address).
+# Listen only on this address instead of all of them (homelab_base.ssh.listen_address,
+# falling back to homelab_base.listen_address).
 # Lives here because this resource owns the ssh service and its safe restart.
 property :listen, String
 

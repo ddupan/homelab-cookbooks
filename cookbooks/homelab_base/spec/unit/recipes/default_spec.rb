@@ -87,6 +87,54 @@ describe 'homelab_base::default' do
     end
   end
 
+  context 'with a node_exporter listen address only' do
+    default_attributes['homelab_base'] = { 'node_exporter' => { 'listen_address' => '192.168.10.8' } }
+
+    it 'binds node_exporter and leaves sshd on all addresses' do
+      is_expected.to render_file('/etc/default/prometheus-node-exporter')
+        .with_content('--web.listen-address=192.168.10.8:9100')
+      is_expected.not_to render_file('/etc/ssh/sshd_config.d/40-listen.conf')
+      is_expected.not_to render_file('/etc/systemd/system/ssh.socket.d/listen.conf')
+    end
+  end
+
+  context 'with an ssh listen address only' do
+    default_attributes['homelab_base'] = { 'ssh' => { 'listen_address' => '10.60.0.32' } }
+
+    it 'binds sshd and its socket and leaves node_exporter on all addresses' do
+      is_expected.to render_file('/etc/ssh/sshd_config.d/40-listen.conf').with_content('ListenAddress 10.60.0.32')
+      is_expected.to render_file('/etc/systemd/system/ssh.socket.d/listen.conf')
+        .with_content("ListenStream=\nListenStream=10.60.0.32:22\n")
+      is_expected.to render_file('/etc/default/prometheus-node-exporter').with_content('--web.listen-address=:9100')
+    end
+  end
+
+  context 'with per-service listen addresses and the shared one' do
+    default_attributes['homelab_base'] = { 'listen_address' => '10.60.0.31',
+                                           'ssh' => { 'listen_address' => '10.60.0.32' },
+                                           'node_exporter' => { 'listen_address' => '10.60.0.33' } }
+
+    it 'prefers the per-service ones' do
+      is_expected.to render_file('/etc/ssh/sshd_config.d/40-listen.conf').with_content('ListenAddress 10.60.0.32')
+      is_expected.to render_file('/etc/systemd/system/ssh.socket.d/listen.conf')
+        .with_content("ListenStream=\nListenStream=10.60.0.32:22\n")
+      is_expected.to render_file('/etc/default/prometheus-node-exporter')
+        .with_content('--web.listen-address=10.60.0.33:9100')
+    end
+  end
+
+  context 'with no listen address at all' do
+    default_attributes['homelab_base'] = { 'listen_address' => nil,
+                                           'ssh' => { 'listen_address' => nil },
+                                           'node_exporter' => { 'listen_address' => nil } }
+
+    it 'binds neither sshd nor node_exporter' do
+      is_expected.not_to render_file('/etc/ssh/sshd_config.d/40-listen.conf')
+      is_expected.not_to render_file('/etc/systemd/system/ssh.socket.d/listen.conf')
+      is_expected.to render_file('/etc/default/prometheus-node-exporter').with_content('--web.listen-address=:9100')
+    end
+  end
+
   it 'drift timer only why-runs the last applied policy' do
     service = chef_run.systemd_unit('homelab-cinc-drift.service')
     expect(service.content).to include('cinc-client -z --why-run')
