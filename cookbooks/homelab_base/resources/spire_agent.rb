@@ -11,7 +11,7 @@ property :trust_domain, String, required: true
 property :bootstrap_bundle, String, default: '/etc/spire-agent/bootstrap-bundle.pem'
 
 action :install do
-  release = "spire-#{new_resource.version}-linux-amd64-musl"
+  release = "spire-#{new_resource.version}-linux-#{HomelabBase.release_arch(node['kernel']['machine'])}-musl"
 
   homelab_base_verified_release '/usr/local/bin/spire-agent' do
     url_base "https://github.com/spiffe/spire/releases/download/v#{new_resource.version}"

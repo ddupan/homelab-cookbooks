@@ -16,7 +16,7 @@ property :state_dir, String, default: '/var/lib/spire-node-acme'
 action :install do
   homelab_base_verified_release '/usr/local/bin/lego' do
     url_base "https://github.com/go-acme/lego/releases/download/v#{new_resource.lego_version}"
-    tarball "lego_v#{new_resource.lego_version}_linux_amd64.tar.gz"
+    tarball "lego_v#{new_resource.lego_version}_linux_#{HomelabBase.release_arch(node['kernel']['machine'])}.tar.gz"
     checksums "lego_#{new_resource.lego_version}_checksums.txt"
     install_dir "/opt/lego-#{new_resource.lego_version}"
     binary 'lego'
