@@ -47,8 +47,15 @@ describe file('/usr/local/bin/spire-agent') do
   it { should be_symlink }
 end
 
+# The cookbook names the install dir after its pin: the binary must report that version.
+spire_link = %r{\A/opt/spire-([^/]+)-linux-amd64-musl/spire-\1/bin/spire-agent\z}
+describe file('/usr/local/bin/spire-agent') do
+  its('link_path') { should match spire_link }
+end
+
+spire_version = file('/usr/local/bin/spire-agent').link_path.to_s[spire_link, 1]
 describe command('/usr/local/bin/spire-agent --version') do
-  its('stderr') { should match(/1\.15\.3/) }
+  its('stderr') { should match(/(?<![\d.])#{Regexp.escape(spire_version.to_s)}(?![\d.])/) }
 end
 
 describe systemd_service('spire-agent') do
@@ -62,8 +69,14 @@ describe file('/etc/spire-agent/node.crt') do
   it { should_not exist }
 end
 
+lego_link = %r{\A/opt/lego-([^/]+)/lego\z}
+describe file('/usr/local/bin/lego') do
+  its('link_path') { should match lego_link }
+end
+
+lego_version = file('/usr/local/bin/lego').link_path.to_s[lego_link, 1]
 describe command('/usr/local/bin/lego --version') do
-  its('stdout') { should match(/5\.3\.1/) }
+  its('stdout') { should match(/(?<![\d.])#{Regexp.escape(lego_version.to_s)}(?![\d.])/) }
 end
 
 describe systemd_service('spire-node-cert.timer') do

@@ -5,7 +5,7 @@
 unified_mode true
 
 # renovate: datasource=github-releases depName=haproxytech/dataplaneapi
-property :version, String, default: '3.4.3'
+property :version, String, default: '3.4.8'
 property :local_port, Integer, default: 5556
 property :local_user, String, default: 'lb-agent'
 property :local_password_file, String, required: true
