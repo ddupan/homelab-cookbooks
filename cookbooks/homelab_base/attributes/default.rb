@@ -13,3 +13,9 @@ default['homelab_base']['listen_address'] = nil
 # Extra node_exporter flags from the node policy, e.g. the systemd collector limited to the
 # units a node runs (Ayatori control plane alerts on node_systemd_unit_state).
 default['homelab_base']['node_exporter']['extra_args'] = []
+# OpenBao SSH CA issuers whose keys sshd trusts. Two during a CA rotation (homelab-infra
+# infrastructure/openbao/README.md "Rotating the SSH CA"), one otherwise.
+default['homelab_base']['ssh_ca_issuers'] = %w(
+  2a23763d-fa0a-7d7f-d74e-f98d6d932066
+  ed25519-2026
+)

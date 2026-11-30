@@ -2,7 +2,9 @@
 # ordinary key auth keeps working.
 unified_mode true
 
-property :source, String, name_property: true
+# One URL per trusted CA public key (bao's issuer/<ref>/public_key). Several during a
+# CA rotation: sshd reads every line of key_path.
+property :sources, Array, required: true
 property :key_path, String, default: '/etc/ssh/openbao_user_ca.pub'
 # Listen only on this address instead of all of them (homelab_base.listen_address).
 # Lives here because this resource owns the ssh service and its safe restart.
@@ -12,12 +14,14 @@ action :install do
   # Owns its precondition rather than assuming every image ships sshd (dokken's do not).
   package 'openssh-server'
 
-  remote_file new_resource.key_path do
-    source new_resource.source
+  # Not remote_file: it takes one source and the key file needs every CA.
+  # Chef::HTTP retries a failed GET itself (http_retry_count) but has no file://, which
+  # Kitchen's fake Bao uses.
+  fetch = ->(u) { u.start_with?('file://') ? ::File.read(URI(u).path) : Chef::HTTP::Simple.new(u).get(u) }
+  file new_resource.key_path do
+    content(lazy { new_resource.sources.map { |u| "#{fetch.call(u).strip}\n" }.join })
     mode '0644'
-    retries 3
-    retry_delay 10
-    verify { |path| ::File.read(path).match?(/\Assh-(rsa|ed25519|ecdsa)/) }
+    verify { |path| ::File.readlines(path).all? { |l| l.match?(/\A(ssh-(rsa|ed25519)|ecdsa-sha2-)/) } }
     notifies :reload, 'service[ssh]'
   end
 

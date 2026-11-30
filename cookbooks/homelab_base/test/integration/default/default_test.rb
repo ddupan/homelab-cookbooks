@@ -7,6 +7,12 @@ describe file('/etc/ssl/certs/ca-certificates.crt') do
   its('content') { should include file('/usr/local/share/ca-certificates/ddupan-internal-ca.crt').content.lines[1] }
 end
 
+describe file('/etc/ssh/openbao_user_ca.pub') do
+  # One line per issuer kitchen.yml lists (as during an SSH CA rotation).
+  its('content') { should eq file('/var/tmp/fake-bao/v1/ssh-client-signer/issuer/kitchen-a/public_key').content + file('/var/tmp/fake-bao/v1/ssh-client-signer/issuer/kitchen-b/public_key').content }
+  its('content') { should match(/\A(ssh-ed25519 .*\n){2}\z/) }
+end
+
 describe command('install -d -m 0755 /run/sshd && /usr/sbin/sshd -T') do
   its('stdout') { should match %r{^trustedusercakeys /etc/ssh/openbao_user_ca.pub$} }
 end
