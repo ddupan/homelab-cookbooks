@@ -12,7 +12,7 @@ property :link_to, String, name_property: true # e.g. /usr/local/bin/lego
 property :url_base, String, required: true
 property :tarball, String, required: true      # file name in the release
 property :checksums, String, required: true    # official checksum list in the release
-property :install_dir, String, required: true  # versioned, e.g. /opt/lego-5.3.1
+property :install_dir, String, required: true  # versioned, e.g. /opt/lego-<version>
 property :binary, String, required: true       # path of the binary inside install_dir
 
 CACHE = '/var/cache/homelab-cinc'.freeze

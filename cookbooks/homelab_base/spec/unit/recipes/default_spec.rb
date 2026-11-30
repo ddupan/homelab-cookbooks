@@ -170,7 +170,9 @@ describe 'homelab_base::default' do
   end
 
   it 'verifies release tarballs into the stable cache' do
-    is_expected.to create_remote_file('/var/cache/homelab-cinc/lego_v5.3.1_linux_amd64.tar.gz')
-    is_expected.to create_remote_file('/var/cache/homelab-cinc/spire-1.15.3-linux-amd64-musl.tar.gz')
+    lego = chef_run.find_resource(:homelab_base_spire_node_cert, 'default').lego_version
+    spire = chef_run.find_resource(:homelab_base_spire_agent, 'default').version
+    is_expected.to create_remote_file("/var/cache/homelab-cinc/lego_v#{lego}_linux_amd64.tar.gz")
+    is_expected.to create_remote_file("/var/cache/homelab-cinc/spire-#{spire}-linux-amd64-musl.tar.gz")
   end
 end
