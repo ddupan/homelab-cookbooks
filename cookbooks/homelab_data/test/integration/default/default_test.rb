@@ -19,8 +19,15 @@ describe command("systemctl start homelab-data-collect.service && python3 -c \"i
 end
 
 # etcd member: installed and configured, but held back until it has data or a join marker.
+# The recipe names the release dir after its pin: the binary must report that version.
+etcd_link = %r{\A/opt/homelab-etcd/etcd-v([^/]+)-linux-amd64/etcd\z}
+describe file('/opt/homelab-etcd/etcd') do
+  its('link_path') { should match etcd_link }
+end
+
+etcd_version = file('/opt/homelab-etcd/etcd').link_path.to_s[etcd_link, 1]
 describe command('/opt/homelab-etcd/etcd --version') do
-  its('stdout') { should match(/etcd Version: 3\.7\.2/) }
+  its('stdout') { should match(/^etcd Version: #{Regexp.escape(etcd_version.to_s)}$/) }
 end
 
 describe systemd_service('homelab-etcd') do
