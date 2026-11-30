@@ -10,6 +10,20 @@ describe 'homelab_base::default' do
     allow_any_instance_of(Chef::HTTP::Simple).to receive(:get) { |_, url| "ssh-ed25519 AAAA #{url}\n" }
   end
 
+  it 'installs the amd64 release binaries on x86_64' do
+    is_expected.to install_homelab_base_verified_release('/usr/local/bin/spire-agent').with(tarball: /-linux-amd64-musl\.tar\.gz\z/)
+    is_expected.to install_homelab_base_verified_release('/usr/local/bin/lego').with(tarball: /_linux_amd64\.tar\.gz\z/)
+  end
+
+  context 'on arm64 (Azure B2pts v2)' do
+    automatic_attributes['kernel']['machine'] = 'aarch64'
+
+    it 'installs the arm64 release binaries' do
+      is_expected.to install_homelab_base_verified_release('/usr/local/bin/spire-agent').with(tarball: /-linux-arm64-musl\.tar\.gz\z/)
+      is_expected.to install_homelab_base_verified_release('/usr/local/bin/lego').with(tarball: /_linux_arm64\.tar\.gz\z/)
+    end
+  end
+
   context 'with extra node_exporter flags from the policy' do
     default_attributes['homelab_base']['node_exporter']['extra_args'] = ['--collector.systemd']
 
