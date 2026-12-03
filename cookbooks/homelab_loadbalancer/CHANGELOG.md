@@ -1,5 +1,13 @@
 # homelab_loadbalancer 变更记录
 
+## [0.6.2](https://github.com/ddupan/homelab-cookbooks/compare/homelab_loadbalancer-v0.6.1...homelab_loadbalancer-v0.6.2) (2026-12-03)
+
+
+### 修复
+
+* **homelab_loadbalancer:** 去掉 haproxy 单元的 RuntimeDirectory，升级后 agent 不再失去 socket ([1268c4b](https://github.com/ddupan/homelab-cookbooks/commit/1268c4b65d0217de075cc2c41c5e3cf22157ea07))
+* **homelab_loadbalancer:** 去掉 haproxy 单元的 RuntimeDirectory，升级后 agent 不再失去 socket ([74df79d](https://github.com/ddupan/homelab-cookbooks/commit/74df79d6f05c8c6970b07ddeacb45bf4844cb641))
+
 ## [0.6.1](https://github.com/ddupan/homelab-cookbooks/compare/homelab_loadbalancer-v0.6.0...homelab_loadbalancer-v0.6.1) (2026-11-30)
 
 
