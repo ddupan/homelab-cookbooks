@@ -54,16 +54,6 @@
         "http://haproxy.debian.net?suite=trixie-backports-3.4&components=main&binaryArch=amd64"
       ],
       "allowedVersions": "/^3\\.4\\./"
-    },
-    {
-      "description": "TEMPORARY cap at 3.4.8: upstream's 3.4.9 build leaked its build environment's libpcre2 10.47 into Depends (libpcre2-8-0 >= 10.47), but trixie ships 10.46 and trixie-backports has no libpcre2-8-0, so 3.4.9 is uninstallable on stock trixie. Any rebuild of 3.4.8 itself stays allowed. Remove this rule once upstream publishes a fixed 3.4.9 build or 3.4.10 with sane dependencies. Regex rather than '<=3.4.8': in deb versioning a missing revision sorts below any present one, so '<=3.4.8' would exclude 3.4.8-1~bpo13+1 itself.",
-      "matchDatasources": [
-        "deb"
-      ],
-      "matchPackageNames": [
-        "haproxy"
-      ],
-      "allowedVersions": "/^3\\.4\\.[0-8]-/"
     }
   ]
 }
