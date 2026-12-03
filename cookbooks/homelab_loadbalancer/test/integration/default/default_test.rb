@@ -147,6 +147,13 @@ describe command("echo 'show cli level' | runuser -u ayatori-lb-agent -- socat -
   its('stdout') { should match(/\Aoperator$/) }
 end
 
+# What a package upgrade does: postinst applies the package's tmpfiles rule for /run/haproxy,
+# then reloads. The agent must still reach its socket afterwards.
+describe command('systemd-tmpfiles --create haproxy.conf && systemctl reload haproxy && sleep 1 && ' \
+                 "echo 'show cli level' | runuser -u ayatori-lb-agent -- socat - /run/haproxy/agent.sock") do
+  its('stdout') { should match(/\Aoperator$/) }
+end
+
 # Not bound to HAProxy: the agent withdraws by itself and keeps reporting.
 describe command('systemctl stop haproxy && sleep 1 && systemctl is-active ayatori-lb-agent; systemctl start haproxy') do
   its('stdout') { should eq "active\n" }

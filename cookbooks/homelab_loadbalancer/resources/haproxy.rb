@@ -127,7 +127,6 @@ action :install do
   file '/etc/systemd/system/haproxy.service.d/ayatori.conf' do
     content <<~UNIT
       [Service]
-      RuntimeDirectory=haproxy
       ExecStartPre=
       ExecStartPre=/usr/sbin/haproxy -c -q -f /etc/haproxy/base.cfg -f /etc/haproxy/haproxy.cfg
       ExecStart=
