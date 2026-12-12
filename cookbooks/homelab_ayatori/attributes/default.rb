@@ -55,7 +55,7 @@ ay['backup']['keep'] = 7
 
 # Third-party components, upgraded together after Dev validates them.
 # renovate: datasource=github-releases depName=k0sproject/k0s
-ay['k0s']['version'] = 'v1.37.2+k0s.0'
+ay['k0s']['version'] = 'v1.37.4+k0s.0'
 ay['k0s']['sha256'] = '19ab68793419c8d66be258f3c00969d39fd4493d5e2b2557c84d77cfe88f0f70'
 # API-only: apiserver, etcd, a kube-controller-manager with only the controllers listed
 # in the k0s config, and k0s's own RBAC.

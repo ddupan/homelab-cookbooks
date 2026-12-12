@@ -11,7 +11,7 @@ unified_mode true
 # derived from it. On upgrade the package reloads haproxy (postinst `invoke-rc.d reload`),
 # it does not restart it, so converging both LB hosts at once is safe.
 # renovate: datasource=deb depName=haproxy
-property :version, String, default: '3.4.8-1~bpo13+1'
+property :version, String, default: '3.4.9-1~bpo13+2'
 # LAN resolver for DNS endpoints; Ayatori refers to it as --loadbalancer-resolvers=lan.
 property :resolver, String, required: true
 # Bounds how long the old worker keeps serving connections after a reload, and with
