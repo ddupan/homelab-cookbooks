@@ -54,7 +54,7 @@ ay['backup']['dir'] = '/var/backups/ayatori' # an independent volume, mounted by
 ay['backup']['keep'] = 7
 
 # Third-party components, upgraded together after Dev validates them.
-# renovate: datasource=github-releases depName=k0sproject/k0s
+# renovate-attachment: depName=k0sproject/k0s
 ay['k0s']['version'] = 'v1.37.4+k0s.0'
 ay['k0s']['sha256'] = 'db366ea4f8b0a36e1e55f64d76e5a42f2f33ac4c4e419e9811060ea420121cb4'
 # API-only: apiserver, etcd, a kube-controller-manager with only the controllers listed

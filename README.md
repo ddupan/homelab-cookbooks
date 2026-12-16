@@ -29,8 +29,9 @@ Release，`publish.yml` 推到 registry。平时的 PR 不要改 `version`。规
 
 cookbook 装的第三方软件（spire-agent、lego、etcd、dataplaneapi、k0s）在版本行上方带
 `# renovate: datasource=… depName=…`（值是下一行最后一个单引号字符串）。Renovate 每周一把
-新版本合成一个 `chore(deps)` PR；k0s 旁边写死的 `sha256` 要在 PR 里一起改，其余按上游 checksum
-清单校验。合并后进入发布 PR；发布后节点仍按 homelab-infra 里 policy 的 `= 版本` 运行，要在那边改
+新版本合成一个 `chore(deps)` PR；其余按上游 checksum 清单校验。版本下一行写死了 `sha256` 的（k0s）
+改用 `# renovate-attachment: depName=…`：Renovate 从新 release 自带的 checksum 文件取 sha256，
+在同一个 PR 里一起更新。合并后进入发布 PR；发布后节点仍按 homelab-infra 里 policy 的 `= 版本` 运行，要在那边改
 版本、`cinc update` 并提交 lock 才会部署。
 
 ## 边界

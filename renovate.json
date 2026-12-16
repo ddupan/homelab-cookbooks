@@ -5,6 +5,17 @@
   ],
   "customManagers": [
     {
+      "description": "A release tag with the sha256 of one of its assets pinned on the next line. The github-release-attachments datasource bumps the tag and re-pins the digest from the new release's own checksums file, without running anything (Mend-hosted Renovate does not run postUpgradeTasks). Own comment, so the generic `# renovate: datasource=` manager does not also bump the tag without the digest.",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^cookbooks/[^/]+/(attributes|resources|recipes)/.+\\.rb$/"
+      ],
+      "matchStrings": [
+        "# renovate-attachment: depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?\\n[^\\n]*'(?<currentValue>[^'\\n]+)'\\n[^\\n]*'(?<currentDigest>[0-9a-f]{64})'"
+      ],
+      "datasourceTemplate": "github-release-attachments"
+    },
+    {
       "description": "Versions of software the cookbooks install (attributes and resource property defaults): put `# renovate: datasource=<ds> depName=<name>` on the line above; the value is the last single-quoted string on the next line (attribute keys are quoted too).",
       "customType": "regex",
       "managerFilePatterns": [
