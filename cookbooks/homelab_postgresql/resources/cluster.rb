@@ -4,7 +4,8 @@
 # because the distributions trail the supported majors.
 unified_mode true
 
-property :cluster, String, name_property: true, regex: /\A[a-z][a-z0-9_-]*\z/
+# No '-': postgresql@.service names the cluster as %I, which turns a '-' in the instance into '/'.
+property :cluster, String, name_property: true, regex: /\A[a-z][a-z0-9_]*\z/
 property :version, Integer, required: true
 property :port, Integer, default: 5432
 # postgresql.conf parameters, e.g. { 'shared_buffers' => '256MB' }. listen_addresses is ours.
