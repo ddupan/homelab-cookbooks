@@ -6,5 +6,6 @@ description 'Ayatori API-only control plane: k0s controller, podman quadlets, cl
 version '0.6.1' # x-release-please-version
 chef_version '>= 19'
 depends 'homelab_base'
+depends 'homelab_postgresql'
 supports 'ubuntu', '>= 24.04'
 source_url 'https://github.com/ddupan/homelab-cookbooks'

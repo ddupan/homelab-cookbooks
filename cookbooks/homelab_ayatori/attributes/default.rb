@@ -53,6 +53,26 @@ ay['postgresql_ca_source'] = nil
 ay['backup']['dir'] = '/var/backups/ayatori' # an independent volume, mounted by the deployer
 ay['backup']['keep'] = 7
 
+# Ayatori native control plane (Ayatori ADR-0029 PoC, recipe native), beside k0s in Dev. Every key
+# without a default is required. Its PostgreSQL is local (homelab_postgresql), dumped into backup.dir.
+nat = ay['native']
+nat['image'] = nil # zot.lab.ddupan.top/panxiao81/ayatori-controlplane:<tag>@sha256:...
+nat['hostname'] = nil # the API's name; the serving certificate is issued for it
+nat['port'] = 8443
+nat['metrics_port'] = 8090
+nat['audience'] = nil # the environment's iam-login client ID, also the agents' JWT-SVID audience
+nat['oidc_issuer'] = nil
+nat['spiffe_trust_domain'] = nil
+nat['admins'] = [] # e.g. group:platform-admins
+nat['vip_pool'] = nil
+nat['dns'] = {} # optional {url, zone}: Hostnames in the PowerDNS zone this control plane owns
+nat['dns_api_key'] = { 'path' => 'k8s/powerdns', 'property' => 'api_key' } # Bao KV v2 (mount kv)
+# Bao: the jwt-spire role of this node's credentials identity, and the PKI role that signs the API's
+# certificate (homelab-infra infrastructure/openbao/terraform/ayatori-native.tf).
+nat['bao_role'] = nil
+nat['pki_role'] = nil
+nat['postgresql_version'] = 18
+
 # Third-party components, upgraded together after Dev validates them.
 # renovate-attachment: depName=k0sproject/k0s
 ay['k0s']['version'] = 'v1.37.4+k0s.0'
@@ -82,5 +102,6 @@ ay['ksm']['image'] = 'registry.k8s.io/kube-state-metrics/kube-state-metrics@sha2
 default['homelab_base']['node_exporter']['extra_args'] = [
   '--collector.systemd',
   '--collector.systemd.unit-include=^(k0scontroller|client-credentials|external-secrets|flux-source-controller|' \
-  'flux-kustomize-controller|ayatori-manager|kube-state-metrics|ayatori-backup|ayatori-cert-metrics)[.]service$',
+  'flux-kustomize-controller|ayatori-manager|kube-state-metrics|ayatori-backup|ayatori-cert-metrics|' \
+  'ayatori-native|ayatori-native-credentials|postgresql@[0-9]+-ayatori|homelab-postgresql-dump-ayatori)[.]service$',
 ]
