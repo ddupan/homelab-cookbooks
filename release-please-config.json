@@ -92,6 +92,15 @@
           "path": "metadata.rb"
         }
       ]
+    },
+    "cookbooks/homelab_postgresql": {
+      "component": "homelab_postgresql",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "metadata.rb"
+        }
+      ]
     }
   }
 }
