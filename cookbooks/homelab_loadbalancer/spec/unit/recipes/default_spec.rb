@@ -169,4 +169,25 @@ describe 'homelab_loadbalancer::default' do
     klass = Chef::Resource.resource_for_node(:homelab_loadbalancer_agent, chef_run.node)
     expect { klass.new('default').metrics_address('0.0.0.0:9641') }.to raise_error(Chef::Exceptions::ValidationFailed)
   end
+
+  context 'joined to a native control plane' do
+    default_attributes['homelab_loadbalancer']['agent']['control_plane'] =
+      { 'url' => 'https://ayatori-native-dev.lab.ddupan.top:8443', 'audience' => 'ayatori-native-dev' }
+
+    it 'configures controlPlane instead of the Kubernetes credentials' do
+      is_expected.to render_file('/etc/ayatori/lb-agent.yaml').with_content { |content|
+        config = JSON.parse(content)
+        expect(config['nodeName']).to eq('lb1')
+        expect(config['controlPlane']).to eq('url' => 'https://ayatori-native-dev.lab.ddupan.top:8443',
+                                             'audience' => 'ayatori-native-dev')
+        expect(config['dataPlane']['url']).to eq('http://127.0.0.1:5556')
+        expect(config).not_to have_key('credentialsDir')
+      }
+    end
+
+    it 'gives the agent no writable credentials directory' do
+      expect(chef_run.systemd_unit('ayatori-lb-agent.service').content).not_to include('ReadWritePaths')
+      expect(chef_run).not_to create_directory('/etc/ayatori/lb-agent')
+    end
+  end
 end

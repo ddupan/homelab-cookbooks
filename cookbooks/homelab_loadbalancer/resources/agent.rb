@@ -24,6 +24,13 @@ property :vip_pool, String, required: true
 # environment's manager runs with --loadbalancer-agent-convergence at the same time.
 property :join, [true, false], default: false
 property :data_plane, [Hash, nil]
+# Ayatori ADR-0029: {url, audience} of a native control plane instead of join. The agent
+# authenticates with its JWT-SVID from the local SPIRE agent (the audience is the control
+# plane's), trusts the API's certificate through the system CA store (homelab_base trusts
+# Bao's CA), and needs data_plane: it converges HAProxy itself.
+property :control_plane, [Hash, nil], callbacks: {
+  'needs url and audience' => ->(v) { v.nil? || (v['url'].to_s.start_with?('https://') && !v['audience'].to_s.empty?) },
+}
 # Ayatori ADR-0025: a Go duration such as '30s' turns on BGP graceful restart; the
 # release must know the key (strict parsing). Then a restart from here is a SIGKILL, so
 # the router keeps this host's paths until the agent is back; a human's systemctl
@@ -37,7 +44,12 @@ property :metrics_address, String, required: true,
 CREDENTIALS = '/etc/ayatori/lb-agent'.freeze
 
 action :install do
-  raise 'homelab_loadbalancer_agent: data_plane needs join' if new_resource.data_plane && !new_resource.join
+  native = new_resource.control_plane
+  raise 'homelab_loadbalancer_agent: control_plane excludes join' if native && new_resource.join
+  raise 'homelab_loadbalancer_agent: control_plane needs data_plane' if native && !new_resource.data_plane
+  if new_resource.data_plane && !new_resource.join && !native
+    raise 'homelab_loadbalancer_agent: data_plane needs join or control_plane'
+  end
 
   homelab_base_verified_release '/usr/local/bin/ayatori-lb-agent' do
     url_base new_resource.url_base
@@ -95,6 +107,10 @@ action :install do
     'metricsAddress' => new_resource.metrics_address,
   }
   config.merge!('nodeName' => node['hostname'], 'credentialsDir' => CREDENTIALS) if new_resource.join
+  if native
+    config.merge!('nodeName' => node['hostname'],
+                  'controlPlane' => { 'url' => native['url'], 'audience' => native['audience'] })
+  end
   config['dataPlane'] = new_resource.data_plane if new_resource.data_plane
   config['gracefulRestartTime'] = new_resource.graceful_restart_time if new_resource.graceful_restart_time
 

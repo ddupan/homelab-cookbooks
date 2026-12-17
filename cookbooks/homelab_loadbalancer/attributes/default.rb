@@ -11,6 +11,9 @@ default['homelab_loadbalancer']['agent']['version'] = nil
 default['homelab_loadbalancer']['agent']['url_base'] = nil
 # Ayatori ADR-0025, e.g. '30s': only with a release that knows gracefulRestartTime.
 default['homelab_loadbalancer']['agent']['graceful_restart_time'] = nil
+# Ayatori ADR-0029, {url, audience}: join a native control plane instead of the Kubernetes one;
+# needs an agent built with native support.
+default['homelab_loadbalancer']['agent']['control_plane'] = nil
 # VIPs are local addresses on this host: any wildcard listener would answer on every
 # VIP and keep its port from ever being used by one. Host services bind the host IP.
 default['homelab_base']['listen_address'] = node['ipaddress']

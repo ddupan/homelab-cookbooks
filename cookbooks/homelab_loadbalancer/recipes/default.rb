@@ -55,7 +55,9 @@ homelab_loadbalancer_agent 'default' do
   neighbors lb['bgp']['neighbors'].to_h
   vip_pool lb['bgp']['vip_pool']
   metrics_address "#{address}:9641"
-  join true
+  # One control plane at a time; switching leaves the other's credentials in place.
+  control_plane lb['agent']['control_plane']&.to_h
+  join lb['agent']['control_plane'].nil?
   graceful_restart_time lb['agent']['graceful_restart_time']
   data_plane('url' => "http://127.0.0.1:#{local_port}", 'username' => 'lb-agent', 'passwordFile' => local_password)
 end
