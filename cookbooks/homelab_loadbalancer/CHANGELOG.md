@@ -1,5 +1,17 @@
 # homelab_loadbalancer 变更记录
 
+## [0.7.0](https://github.com/ddupan/homelab-cookbooks/compare/homelab_loadbalancer-v0.6.2...homelab_loadbalancer-v0.7.0) (2026-12-17)
+
+
+### 新功能
+
+* **homelab_loadbalancer:** lb-agent 可加入 native 控制面 ([#32](https://github.com/ddupan/homelab-cookbooks/issues/32)) ([aa7e778](https://github.com/ddupan/homelab-cookbooks/commit/aa7e778a47235ce0f9ee13a86c1fc3f62208684a))
+
+
+### 依赖与维护
+
+* **deps:** update cookbook third-party ([#27](https://github.com/ddupan/homelab-cookbooks/issues/27)) ([f588605](https://github.com/ddupan/homelab-cookbooks/commit/f5886054ff6c91f4c5f25184264d55b59a6cb869))
+
 ## [0.6.2](https://github.com/ddupan/homelab-cookbooks/compare/homelab_loadbalancer-v0.6.1...homelab_loadbalancer-v0.6.2) (2026-12-03)
 
 
