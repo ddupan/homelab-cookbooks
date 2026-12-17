@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2](https://github.com/ddupan/homelab-cookbooks/compare/homelab_ayatori-v0.6.1...homelab_ayatori-v0.6.2) (2026-12-17)
+
+
+### 依赖与维护
+
+* **deps:** update cookbook third-party ([#27](https://github.com/ddupan/homelab-cookbooks/issues/27)) ([f588605](https://github.com/ddupan/homelab-cookbooks/commit/f5886054ff6c91f4c5f25184264d55b59a6cb869))
+
 ## [0.6.1](https://github.com/ddupan/homelab-cookbooks/compare/homelab_ayatori-v0.6.0...homelab_ayatori-v0.6.1) (2026-11-30)
 
 

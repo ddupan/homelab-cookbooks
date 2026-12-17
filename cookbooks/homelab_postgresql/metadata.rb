@@ -3,7 +3,7 @@ maintainer 'panxiao81'
 maintainer_email 'panxiao81@outlook.com'
 license 'All Rights Reserved'
 description 'A PostgreSQL cluster beside the service that owns it: PGDG packages, Unix socket only, peer authentication'
-version '0.0.0' # x-release-please-version
+version '1.0.0' # x-release-please-version
 chef_version '>= 19'
 supports 'ubuntu', '>= 24.04'
 supports 'debian', '>= 12.0'
