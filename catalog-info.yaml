@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: homelab-cookbooks
+  description: Cinc (Chef) cookbooks for the ddupan homelab, published to a static supermarket
+spec:
+  type: library
+  owner: user:default/panxiao81
+  lifecycle: production
+  system: platform
+  dependsOn:
+    - component:seaweedfs
