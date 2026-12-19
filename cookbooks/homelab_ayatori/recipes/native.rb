@@ -148,8 +148,8 @@ dns_args = if dns.empty?
 homelab_ayatori_container 'ayatori-native' do
   image nat['image']
   entrypoint '/ayatori-controlplane'
-  user(lazy { ::Etc.getpwnam(run_as).uid })
-  group(lazy { ::Etc.getgrnam(run_as).gid })
+  user run_as
+  group run_as
   volumes ["#{tls_dir}:/tls:ro", "#{secrets_dir}:/secrets:ro", '/run/postgresql:/run/postgresql:ro',
            "#{spiffe_sockets}:#{spiffe_sockets}:ro"]
   env('SPIFFE_ENDPOINT_SOCKET' => "unix://#{spiffe_sockets}/spire-agent.sock")
