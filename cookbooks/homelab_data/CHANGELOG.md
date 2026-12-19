@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/ddupan/homelab-cookbooks/compare/homelab_data-v0.2.3...homelab_data-v0.2.4) (2026-12-19)
+
+
+### 依赖与维护
+
+* **deps:** update cookbook third-party ([#27](https://github.com/ddupan/homelab-cookbooks/issues/27)) ([f588605](https://github.com/ddupan/homelab-cookbooks/commit/f5886054ff6c91f4c5f25184264d55b59a6cb869))
+
 ## [0.2.3](https://github.com/ddupan/homelab-cookbooks/compare/homelab_data-v0.2.2...homelab_data-v0.2.3) (2026-11-30)
 
 

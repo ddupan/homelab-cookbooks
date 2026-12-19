@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.7.0](https://github.com/ddupan/homelab-cookbooks/compare/homelab_ayatori-v0.6.1...homelab_ayatori-v0.7.0) (2026-12-19)
+
+
+### 新功能
+
+* **homelab_ayatori:** native 控制面 recipe（Dev PoC） ([#33](https://github.com/ddupan/homelab-cookbooks/issues/33)) ([3668981](https://github.com/ddupan/homelab-cookbooks/commit/3668981c9c6ea24ed9a6b4205e107709ea62eecc))
+
+
+### 依赖与维护
+
+* **deps:** update cookbook third-party ([#27](https://github.com/ddupan/homelab-cookbooks/issues/27)) ([f588605](https://github.com/ddupan/homelab-cookbooks/commit/f5886054ff6c91f4c5f25184264d55b59a6cb869))
+
 ## [0.6.1](https://github.com/ddupan/homelab-cookbooks/compare/homelab_ayatori-v0.6.0...homelab_ayatori-v0.6.1) (2026-11-30)
 
 
