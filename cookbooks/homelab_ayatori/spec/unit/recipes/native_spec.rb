@@ -21,6 +21,19 @@ describe 'homelab_ayatori::native' do
     stub_command(/^systemctl show -p SubState/).and_return(false)
   end
 
+  it 'lets no LB host register without an agent ID template' do
+    is_expected.to render_file(quadlet).with_content { |c| expect(c).not_to include('--loadbalancer-host-agent-id') }
+  end
+
+  context 'with an LB host agent ID template' do
+    default_attributes['homelab_ayatori']['native']['lb_host_agent_id'] = 'spiffe://example/node/{host}/ayatori-lb-agent'
+
+    it 'passes it to the control plane' do
+      is_expected.to render_file(quadlet)
+        .with_content('--loadbalancer-host-agent-id=spiffe://example/node/{host}/ayatori-lb-agent')
+    end
+  end
+
   context 'when the user ayatori exists' do
     before do
       allow(Etc).to receive(:getpwnam).and_call_original

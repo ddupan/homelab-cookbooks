@@ -65,6 +65,9 @@ nat['oidc_issuer'] = nil
 nat['spiffe_trust_domain'] = nil
 nat['admins'] = [] # e.g. group:platform-admins
 nat['vip_pool'] = nil
+# Optional: the SPIFFE ID of LB host agents, {host} the host's name (e.g. spiffe://ddupan.top/node/{host}/ayatori-lb-agent).
+# An agent with that ID registers its own host; unset, no host can register.
+nat['lb_host_agent_id'] = nil
 nat['dns'] = {} # optional {url, zone}: Hostnames in the PowerDNS zone this control plane owns
 nat['dns_api_key'] = { 'path' => 'k8s/powerdns', 'property' => 'api_key' } # Bao KV v2 (mount kv)
 # Bao: the jwt-spire role of this node's credentials identity, and the PKI role that signs the API's
