@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.0](https://github.com/ddupan/homelab-cookbooks/compare/homelab_ayatori-v0.7.1...homelab_ayatori-v0.8.0) (2026-12-19)
+
+
+### 新功能
+
+* **homelab_ayatori:** native 可让 LB 主机自行注册 ([#41](https://github.com/ddupan/homelab-cookbooks/issues/41)) ([e24843f](https://github.com/ddupan/homelab-cookbooks/commit/e24843f33e31fc7c6f32737a1d89ded3446fc9da))
+
+
+### 修复
+
+* **homelab_ayatori:** native 凭据首次签发时控制面单元尚不存在不再算失败 ([#40](https://github.com/ddupan/homelab-cookbooks/issues/40)) ([415b1a5](https://github.com/ddupan/homelab-cookbooks/commit/415b1a5b931d3b90bd77d25b13cf73a60a25866e))
+
 ## [0.7.1](https://github.com/ddupan/homelab-cookbooks/compare/homelab_ayatori-v0.7.0...homelab_ayatori-v0.7.1) (2026-12-19)
 
 

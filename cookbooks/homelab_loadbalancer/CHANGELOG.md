@@ -1,5 +1,12 @@
 # homelab_loadbalancer 变更记录
 
+## [0.7.1](https://github.com/ddupan/homelab-cookbooks/compare/homelab_loadbalancer-v0.7.0...homelab_loadbalancer-v0.7.1) (2026-12-19)
+
+
+### 依赖与维护
+
+* **deps:** update cookbook third-party ([#38](https://github.com/ddupan/homelab-cookbooks/issues/38)) ([3a8780d](https://github.com/ddupan/homelab-cookbooks/commit/3a8780da3e48fcbd4e18e02838d640992a824d91))
+
 ## [0.7.0](https://github.com/ddupan/homelab-cookbooks/compare/homelab_loadbalancer-v0.6.2...homelab_loadbalancer-v0.7.0) (2026-12-19)
 
 
