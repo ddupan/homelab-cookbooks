@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/ddupan/homelab-cookbooks/compare/homelab_ayatori-v0.7.0...homelab_ayatori-v0.7.1) (2026-12-19)
+
+
+### 修复
+
+* **homelab_ayatori:** native 在新节点上的 why-run 不再因用户不存在而失败 ([#37](https://github.com/ddupan/homelab-cookbooks/issues/37)) ([d5b473f](https://github.com/ddupan/homelab-cookbooks/commit/d5b473f0b07f3b6b2adedd9fffa3ea40105637e4))
+
 ## [0.7.0](https://github.com/ddupan/homelab-cookbooks/compare/homelab_ayatori-v0.6.1...homelab_ayatori-v0.7.0) (2026-12-19)
 
 
