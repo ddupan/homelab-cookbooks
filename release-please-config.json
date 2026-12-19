@@ -100,7 +100,8 @@
           "type": "generic",
           "path": "metadata.rb"
         }
-      ]
+      ],
+      "initial-version": "0.1.0"
     }
   }
 }
