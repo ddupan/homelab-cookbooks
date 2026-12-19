@@ -159,7 +159,8 @@ homelab_ayatori_container 'ayatori-native' do
         "--api-audience=#{nat['audience']}", "--oidc-issuer-url=#{nat['oidc_issuer']}",
         "--spiffe-trust-domain=#{nat['spiffe_trust_domain']}",
         "--loadbalancer-vip-pool=#{nat['vip_pool']}", "--metrics-bind-address=#{api}:#{nat['metrics_port']}"] +
-       (nat['admins'].empty? ? [] : ["--admins=#{nat['admins'].join(',')}"]) + dns_args
+       (nat['admins'].empty? ? [] : ["--admins=#{nat['admins'].join(',')}"]) +
+       (nat['lb_host_agent_id'] ? ["--loadbalancer-host-agent-id=#{nat['lb_host_agent_id']}"] : []) + dns_args
   memory '256M'
   wants %w(ayatori-native-credentials.service postgresql@%d-ayatori.service).map { |u| format(u, pg_version) }
 end
