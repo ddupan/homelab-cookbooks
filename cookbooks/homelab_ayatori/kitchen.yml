@@ -49,3 +49,24 @@ suites:
           issuer: https://sso.ddupan.top
           audiences: [ayatori-kitchen]
           admin_groups: [platform-admins]
+
+  # The native control plane (recipe native) alone, against its real PostgreSQL. Its image is a dev build of
+  # ddupan/ayatori dev/native-api until ADR-0029 is accepted and released; ghcr has the same digest as Dev's zot.
+  - name: native
+    provisioner:
+      named_run_list: native
+    attributes:
+      ayatori_test:
+        registry_mirror: <%= ENV['DOKKEN_REGISTRY'] %>
+      homelab_ayatori:
+        api_address: 127.0.0.1
+        native:
+          image: ghcr.io/ddupan/ayatori-controlplane@sha256:5fb26c6e8f5c7022f4b2fdaf3e658c0cedbb9b416d11e5b5a74339c636a3acd0
+          hostname: ayatori-native.test
+          audience: ayatori-kitchen
+          oidc_issuer: https://sso.ddupan.top
+          spiffe_trust_domain: ddupan.top
+          admins: [group:platform-admins]
+          vip_pool: 10.99.0.0/24
+          bao_role: kitchen
+          pki_role: kitchen

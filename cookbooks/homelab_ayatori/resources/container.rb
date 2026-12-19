@@ -8,6 +8,8 @@ property :container_name, String, name_property: true
 property :image, String, required: true,
                          callbacks: { 'must be pinned by digest' => ->(v) { v.include?('@sha256:') } }
 property :user, Integer, required: true
+# Without it the process's group is the image's for that uid (none: root), so group-readable files on the host are not.
+property :group, [Integer, nil]
 property :exec, Array, default: []
 property :env, Hash, default: {}
 property :volumes, Array, default: []
@@ -18,6 +20,8 @@ property :capabilities, Array, default: [] # added back after DropCapability=ALL
 # quadlet, so a change restarts the container. Certificates are not listed: client-go
 # reloads them by itself.
 property :restart_on, Array, default: []
+# Units that prepare what the container reads at start (its credentials): started with it, before it.
+property :wants, Array, default: []
 
 action :create do
   name = new_resource.container_name
@@ -36,8 +40,8 @@ action :create do
     *inputs,
     '[Unit]',
     "Description=#{name}",
-    'After=k0scontroller.service network-online.target',
-    'Wants=network-online.target',
+    "After=#{['k0scontroller.service', 'network-online.target', *new_resource.wants].join(' ')}",
+    "Wants=#{['network-online.target', *new_resource.wants].join(' ')}",
     '',
     '[Container]',
     "Image=#{new_resource.image}",
@@ -48,6 +52,9 @@ action :create do
     'ReadOnly=true',
     'Tmpfs=/tmp',
     "User=#{new_resource.user}",
+  ]
+  lines << "Group=#{new_resource.group}" if new_resource.group
+  lines += [
     'NoNewPrivileges=true',
     'DropCapability=ALL',
   ]
