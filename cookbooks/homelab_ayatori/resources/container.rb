@@ -7,9 +7,10 @@ unified_mode true
 property :container_name, String, name_property: true
 property :image, String, required: true,
                          callbacks: { 'must be pinned by digest' => ->(v) { v.include?('@sha256:') } }
-property :user, Integer, required: true
+# A uid, or the name of a host user, written as its uid: the image has no entry for it.
+property :user, [Integer, String], required: true
 # Without it the process's group is the image's for that uid (none: root), so group-readable files on the host are not.
-property :group, [Integer, nil]
+property :group, [Integer, String, nil]
 property :exec, Array, default: []
 property :env, Hash, default: {}
 property :volumes, Array, default: []
@@ -22,6 +23,18 @@ property :capabilities, Array, default: [] # added back after DropCapability=ALL
 property :restart_on, Array, default: []
 # Units that prepare what the container reads at start (its credentials): started with it, before it.
 property :wants, Array, default: []
+
+action_class do
+  # A name stays a name only in a why-run on a node where the account is still "would create";
+  # in a real run the recipe has created it by now.
+  def host_id(id, lookup)
+    return id unless id.is_a?(String)
+
+    lookup.call(id)
+  rescue ArgumentError
+    id
+  end
+end
 
 action :create do
   name = new_resource.container_name
@@ -51,9 +64,9 @@ action :create do
     'Network=host',
     'ReadOnly=true',
     'Tmpfs=/tmp',
-    "User=#{new_resource.user}",
+    "User=#{host_id(new_resource.user, ->(n) { ::Etc.getpwnam(n).uid })}",
   ]
-  lines << "Group=#{new_resource.group}" if new_resource.group
+  lines << "Group=#{host_id(new_resource.group, ->(n) { ::Etc.getgrnam(n).gid })}" if new_resource.group
   lines += [
     'NoNewPrivileges=true',
     'DropCapability=ALL',
